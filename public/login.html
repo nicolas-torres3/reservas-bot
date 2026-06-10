@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Acceso &middot; Panel de reservas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="login-body">
+  <main class="login-card reveal">
+    <div class="brand brand--lg">
+      <i class="ph ph-scissors"></i>
+      <span class="brand-name">Reservas</span>
+    </div>
+    <h1 class="login-title">Panel del negocio</h1>
+    <p class="muted">Introduce la contrasena para ver tus reservas en tiempo real.</p>
+    <form id="loginForm" class="login-form">
+      <input type="password" id="password" placeholder="Contrasena" autocomplete="current-password" required />
+      <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+      <p id="error" class="login-error" hidden></p>
+    </form>
+  </main>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const err = document.getElementById('error');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      const password = document.getElementById('password').value;
+      try {
+        const res = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password }),
+        });
+        if (res.ok) {
+          window.location.href = '/';
+        } else {
+          err.textContent = 'Contrasena incorrecta';
+          err.hidden = false;
+        }
+      } catch {
+        err.textContent = 'No se pudo conectar con el servidor';
+        err.hidden = false;
+      }
+    });
+  </script>
+</body>
+</html>

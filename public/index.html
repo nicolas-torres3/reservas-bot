@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Panel de reservas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <i class="ph ph-scissors"></i>
+        <span id="bizName" class="brand-name">Peluqueria</span>
+      </div>
+      <div class="topbar-right">
+        <span id="waBadge" class="badge badge-muted">
+          <span class="dot"></span><span id="waLabel">Conectando&hellip;</span>
+        </span>
+        <button id="logoutBtn" class="btn btn-ghost" title="Cerrar sesion">
+          <i class="ph ph-sign-out"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="bento">
+      <div class="card metric reveal">
+        <div class="metric-top">
+          <span class="metric-icon icon-blue"><i class="ph ph-calendar-check"></i></span>
+          <p class="metric-label">Citas hoy</p>
+        </div>
+        <p class="metric-value" id="mToday">0</p>
+      </div>
+      <div class="card metric reveal">
+        <div class="metric-top">
+          <span class="metric-icon icon-yellow"><i class="ph ph-hourglass-medium"></i></span>
+          <p class="metric-label">Pendientes</p>
+        </div>
+        <p class="metric-value" id="mPending">0</p>
+      </div>
+      <div class="card metric reveal">
+        <div class="metric-top">
+          <span class="metric-icon icon-green"><i class="ph ph-clock"></i></span>
+          <p class="metric-label">Proxima cita hoy</p>
+        </div>
+        <p class="metric-value metric-sm" id="mNext">&mdash;</p>
+      </div>
+      <div class="card connect reveal" id="connectCard">
+        <div class="connect-status">
+          <span class="spinner"></span>
+          <p>Iniciando conexion con WhatsApp&hellip;</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="reservations">
+      <div class="section-head">
+        <h2 class="section-title">Reservas</h2>
+        <div class="tabs" id="tabs">
+          <button class="tab is-active" data-filter="today">Hoy</button>
+          <button class="tab" data-filter="week">Semana</button>
+          <button class="tab" data-filter="all">Todas</button>
+        </div>
+      </div>
+
+      <div class="card table-card">
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Cliente</th>
+                <th>Telefono</th>
+                <th>Servicio</th>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Estado</th>
+                <th class="th-actions">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div id="empty" class="empty" hidden>
+          <i class="ph ph-calendar-blank"></i>
+          <p>Aun no hay reservas. Las citas nuevas apareceran aqui solas, sin recargar.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
