@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { config, hasGemini } from './src/config.js';
 import './src/db/index.js'; // inicializa la BD (migracion + seed) al importar
 import { initRealtime } from './src/realtime.js';
-import { cookieMiddleware, requireAuth, isAuthed, login, logout } from './src/auth.js';
+import { cookieMiddleware, requireAuth, isAuthed, login, loginLimiter, logout } from './src/auth.js';
 import { connectToWhatsApp, sendText } from './src/whatsapp.js';
 import { getActiveServices } from './src/db/services.js';
 import { getBusiness } from './src/services/availability.js';
@@ -18,13 +18,15 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.join(__dirname, 'public');
 
 const app = express();
+// Numero de proxies delante (Caddy, nginx). 0 = expuesto directo; no confiar en X-Forwarded-For.
+app.set('trust proxy', Number(process.env.TRUST_PROXY) || 0);
 const server = http.createServer(app);
 
 app.use(express.json());
 app.use(cookieMiddleware);
 
 // ---- Rutas publicas (login) ----
-app.post('/api/login', login);
+app.post('/api/login', loginLimiter, login);
 app.post('/api/logout', logout);
 app.get('/login', (req, res) => {
   if (isAuthed(req)) return res.redirect('/');

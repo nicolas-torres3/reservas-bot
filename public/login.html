@@ -41,7 +41,8 @@
         if (res.ok) {
           window.location.href = '/';
         } else {
-          err.textContent = 'Contrasena incorrecta';
+          const data = await res.json().catch(() => ({}));
+          err.textContent = data.error || 'Contrasena incorrecta';
           err.hidden = false;
         }
       } catch {

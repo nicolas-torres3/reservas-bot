@@ -58,8 +58,10 @@ Cuando el estado cambie a **WhatsApp conectado**, el bot ya recibe mensajes.
 | `GEMINI_API_KEY` | Clave de la API de Gemini (obligatoria) | `AIzaSyA...` |
 | `GEMINI_MODEL` | Modelo a usar | `gemini-2.0-flash` |
 | `PORT` | Puerto del servidor | `3000` |
-| `PANEL_PASSWORD` | Contraseña para acceder al panel | `mipassword` |
-| `SESSION_SECRET` | Secreto para firmar cookies (64 chars random) | `01e15fc7...` |
+| `PANEL_PASSWORD` | Contraseña para acceder al panel (obligatoria, mínimo 8 caracteres) | una frase propia |
+| `SESSION_SECRET` | Secreto para firmar cookies (obligatorio, mínimo 32 caracteres) | el comando está en `.env.example` |
+| `NODE_ENV` | `production` en el servidor con HTTPS: la cookie solo viaja cifrada | `production` |
+| `TRUST_PROXY` | Proxies delante de la app, para limitar intentos por IP real | `1` con Caddy o nginx |
 | `BUSINESS_TZ` | Zona horaria IANA del negocio | `America/Santiago` |
 | `BUSINESS_NAME` | Nombre del negocio (seed inicial de DB) | `Barberia Lopez` |
 
